@@ -3,13 +3,13 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://calvinpriice.com/</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://calvinpriice.com/epk.html</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -45,9 +45,15 @@
   </url>
   <url>
     <loc>https://calvinpriice.com/blog.html</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://calvinpriice.com/blog/album-mode.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://calvinpriice.com/blog/the-gear-doesnt-make-the-hit.html</loc>
