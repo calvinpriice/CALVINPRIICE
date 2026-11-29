@@ -1,0 +1,64 @@
+# Canonical URLs are the .html files. The homepage canonical is /.
+#
+# Netlify serves an extensionless path from the matching .html file with
+# status 200 (Pretty URLs on or off). That file match shadows a normal
+# redirect, so these rules are forced (301!).
+#
+# Loop safety: nothing here sends a .html URL back to its extensionless
+# path. On a flat HTML site Pretty URLs does not 301 /page.html to /page;
+# both answer 200 until a forced rule says otherwise. A splat such as
+# /music/* -> /music/:splat.html is intentionally not used, because it
+# would also match /music/song.html and redirect to /music/song.html.html.
+#
+# Trailing slashes are not given their own rules. Netlify matches a rule
+# with or without a trailing slash, and a rule whose from and to differ
+# only by a slash loops.
+#
+# /index.html is the exception: https://calvinpriice.com/ is canonical,
+# so that one address 301s to /, and / is not redirected to index.html.
+# vlog/_template.html is an unpublished template and is not listed.
+
+/index.html    /    301!
+/blog    /blog.html    301!
+/epk    /epk.html    301!
+/vlog    /vlog.html    301!
+/blog/album-mode    /blog/album-mode.html    301!
+/blog/are-you-a-real-artist    /blog/are-you-a-real-artist.html    301!
+/blog/how-a-song-actually-gets-made    /blog/how-a-song-actually-gets-made.html    301!
+/blog/the-gear-doesnt-make-the-hit    /blog/the-gear-doesnt-make-the-hit.html    301!
+/blog/theres-no-such-thing-as-making-it    /blog/theres-no-such-thing-as-making-it.html    301!
+/vlog/first-vlog    /vlog/first-vlog.html    301!
+/vlog/nyc-poster-run    /vlog/nyc-poster-run.html    301!
+/vlog/road-to-san-gennaro    /vlog/road-to-san-gennaro.html    301!
+/vlog/san-gennaro-carnival-games    /vlog/san-gennaro-carnival-games.html    301!
+/vlog/san-gennaro-eats-and-flight-home    /vlog/san-gennaro-eats-and-flight-home.html    301!
+/vlog/trail-ride    /vlog/trail-ride.html    301!
+/music/amor-galactico    /music/amor-galactico.html    301!
+/music/bad-and-groovy    /music/bad-and-groovy.html    301!
+/music/bella-hadid    /music/bella-hadid.html    301!
+/music/bye-bye    /music/bye-bye.html    301!
+/music/contigo-y-conmigo    /music/contigo-y-conmigo.html    301!
+/music/dejavu    /music/dejavu.html    301!
+/music/dont-cry-just-whine    /music/dont-cry-just-whine.html    301!
+/music/downtown-love    /music/downtown-love.html    301!
+/music/la-urus    /music/la-urus.html    301!
+/music/loquito    /music/loquito.html    301!
+/music/mala    /music/mala.html    301!
+/music/nasty-on-cam    /music/nasty-on-cam.html    301!
+/music/necio    /music/necio.html    301!
+/music/oh-nana    /music/oh-nana.html    301!
+/music/pa-jersey    /music/pa-jersey.html    301!
+/music/playita    /music/playita.html    301!
+/music/seguroski    /music/seguroski.html    301!
+/music/senal    /music/senal.html    301!
+/music/she-dont-care    /music/she-dont-care.html    301!
+/music/shopping-spree    /music/shopping-spree.html    301!
+/music/sin-direccion    /music/sin-direccion.html    301!
+/music/solita    /music/solita.html    301!
+/music/sube    /music/sube.html    301!
+/music/tbt    /music/tbt.html    301!
+/music/uptown-love    /music/uptown-love.html    301!
+/music/vuelve    /music/vuelve.html    301!
+/music/welcome-to-my-crib    /music/welcome-to-my-crib.html    301!
+/music/zona    /music/zona.html    301!
+/success    /success.html    301!
