@@ -22,6 +22,10 @@
       Do NOT commit full-length videos as MP4 — they bloat the repo and
       slow every Netlify deploy. Upload those to YouTube as unlisted and
       use option 1.
+      An mp4 entry looks like:
+        { title: "Studio clip", mp4: "/assets/vault/studio-clip.mp4",
+          poster: "/assets/vault/studio-clip.jpg", tag: "Clip" }
+      Only add it once BOTH files are actually in /assets/vault/.
 
    Other fields (all optional): `date` (shown as given), `tag` (small
    label, e.g. "Official video", "Behind the scenes", "Clip"), and
@@ -54,14 +58,4 @@ window.VAULT_VIDEOS = [
     note: "The official video for Playita."
   }
 
-  /* Example of a small local clip (uncomment and fill in to use):
-  ,{
-    title: "Studio clip",
-    mp4: "/assets/vault/studio-clip.mp4",      // under ~10 MB
-    poster: "/assets/vault/studio-clip.jpg",   // 1280x720
-    date: "November 2026",
-    tag: "Clip",
-    note: "Thirty seconds from the session."
-  }
-  */
 ];

@@ -12,7 +12,7 @@
   gtag('config', 'G-XFKMXMQ47J');
 </script>
 <title>The Vault — Calvin Priice</title>
-<meta name="description" content="The Calvin Priice vault — official videos, clips, and footage from the archive, in one place on the official site.">
+<meta name="description" content="The Calvin Priice vault — unreleased music, photos, official videos, and clips from the archive, in one place on the official site.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://calvinpriice.com/vault.html">
 <link rel="icon" type="image/png" href="images/Favicon.png?v=2">
@@ -21,15 +21,15 @@
 <meta property="og:site_name" content="Calvin Priice">
 <meta property="og:url" content="https://calvinpriice.com/vault.html">
 <meta property="og:title" content="The Vault — Calvin Priice">
-<meta property="og:description" content="Official videos, clips, and footage from the archive, in one place on the official site.">
+<meta property="og:description" content="Unreleased music, photos, official videos, and clips from the archive, in one place on the official site.">
 <meta property="og:image" content="https://calvinpriice.com/images/hero2.jpg">
 <meta property="og:image:alt" content="Calvin Priice">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Vault — Calvin Priice">
-<meta name="twitter:description" content="Official videos, clips, and footage from the archive, in one place on the official site.">
+<meta name="twitter:description" content="Unreleased music, photos, official videos, and clips from the archive, in one place on the official site.">
 <meta name="twitter:image" content="https://calvinpriice.com/images/hero2.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","url":"https://calvinpriice.com/vault.html","name":"Calvin Priice — The Vault","description":"Official videos, clips, and footage from the archive.","author":{"@type":"Person","@id":"https://calvinpriice.com/#person","name":"Calvin Priice","url":"https://calvinpriice.com/"},"publisher":{"@type":"MusicGroup","@id":"https://calvinpriice.com/#artist","name":"Calvin Priice","url":"https://calvinpriice.com/"}}
+{"@context":"https://schema.org","@type":"CollectionPage","url":"https://calvinpriice.com/vault.html","name":"Calvin Priice — The Vault","description":"Unreleased music, photos, official videos, and clips from the archive.","author":{"@type":"Person","@id":"https://calvinpriice.com/#person","name":"Calvin Priice","url":"https://calvinpriice.com/"},"publisher":{"@type":"MusicGroup","@id":"https://calvinpriice.com/#artist","name":"Calvin Priice","url":"https://calvinpriice.com/"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,15 +59,36 @@
   <header class="phead">
     <span class="eyebrow">// Archive</span>
     <h1>The Vault</h1>
-    <p>Official videos, clips, and footage from the archive, kept in one place on the site. Nothing here loads until you press play. Episodes of the vlog live on the <a href="/vlog.html">Vlog</a> page.</p>
+    <p>Music, photos, official videos, and clips from the archive, kept in one place on the site. Nothing here loads until you press play. Episodes of the vlog live on the <a href="/vlog.html">Vlog</a> page.</p>
   </header>
 
   <!-- ============================================================
-       VIDEOS: this section is rendered from /data/vault-videos.js.
-       To add, remove or reorder a video, edit that file — not this
-       page. The comment at the top of it explains the YouTube vs MP4
-       rule and which fields each entry takes.
+       MUSIC: rendered from /data/vault-music.js (audio player + Download).
+       PHOTOS: rendered from /data/vault-photos.js (grid, tap for full size).
+       VIDEOS: rendered from /data/vault-videos.js (YouTube or small MP4).
+       To add, remove or reorder anything, edit the data file — not this
+       page. Each file's header comment explains its fields.
        ============================================================ -->
+  <section class="sec" id="music">
+    <div class="sec-head">
+      <h2>Music</h2>
+      <span class="mono">Press play · or download</span>
+    </div>
+    <div class="vault-music" id="vault-music">
+      <noscript><div class="vault-empty">The music list needs JavaScript.</div></noscript>
+    </div>
+  </section>
+
+  <section class="sec" id="photos">
+    <div class="sec-head">
+      <h2>Photos</h2>
+      <span class="mono">Tap a photo to view full size</span>
+    </div>
+    <div class="vault-photos" id="vault-photos">
+      <noscript><div class="vault-empty">The photo grid needs JavaScript.</div></noscript>
+    </div>
+  </section>
+
   <!-- This page is an easter egg: no nav/footer links, noindex, not in the sitemap.
        Ways in (see index.html): type "vault" on the homepage, or tap the big
        footer wordmark five times quickly. -->
@@ -114,9 +135,99 @@
   </div>
 </div></footer>
 
+<script src="/data/vault-music.js"></script>
+<script src="/data/vault-photos.js"></script>
 <script src="/data/vault-videos.js"></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ---- shared helper ----------------------------------------------------
+function vEl(tag, attrs, children){
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === 'text') n.textContent = attrs[k];
+    else if (k === 'class') n.className = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  (children || []).forEach(c => c && n.appendChild(c));
+  return n;
+}
+
+// ---- Vault music renderer ---------------------------------------------
+// Reads window.VAULT_MUSIC: one row per track with an <audio> player
+// (preload="none": nothing downloads until play) and a Download button.
+(function(){
+  const list = Array.isArray(window.VAULT_MUSIC) ? window.VAULT_MUSIC : [];
+  const wrap = document.getElementById('vault-music');
+  if (!wrap) return;
+  const el = vEl;
+  const rows = [];
+  list.forEach(t => {
+    if (!t || !t.mp3 || !t.title) { console.warn('vault: music entry skipped (needs title + mp3):', t); return; }
+    const fname = String(t.mp3).split('/').pop();
+    const meta = el('div', {class:'tcard-meta'}, [ t.date ? el('span', {class:'vcard-date', text:t.date}) : null ]);
+    const info = el('div', null, [
+      t.date ? meta : null,
+      el('h2', {text: t.title}),
+      t.artist ? el('div', {class:'tcard-artist', text: t.artist}) : null,
+      t.credit ? el('div', {class:'tcard-credit', text: t.credit}) : null,
+      t.note ? el('p', {text: t.note}) : null
+    ]);
+    const audio = el('audio', {controls:'', preload:'none', src: t.mp3, title: t.title + (t.artist ? ' — ' + t.artist : '')});
+    const dl = el('a', {class:'btn', href: t.mp3, download: fname, text:'Download MP3 ↓'});
+    rows.push(el('article', {class:'tcard'}, [info, el('div', null, [audio]), dl]));
+  });
+  if (!rows.length) { wrap.appendChild(el('div', {class:'vault-empty', text:'No tracks yet. Add one to /data/vault-music.js.'})); return; }
+  rows.forEach(r => wrap.appendChild(r));
+})();
+
+// ---- Vault photo renderer ---------------------------------------------
+// Reads window.VAULT_PHOTOS: a grid of lazy thumbnails. Tapping one opens
+// a full-size viewer (<dialog>) with Download, previous/next and close.
+(function(){
+  const list = (Array.isArray(window.VAULT_PHOTOS) ? window.VAULT_PHOTOS : []).filter(p => p && p.src);
+  const grid = document.getElementById('vault-photos');
+  if (!grid) return;
+  const el = vEl;
+  if (!list.length) { grid.appendChild(el('div', {class:'vault-empty', text:'No photos yet. Add one to /data/vault-photos.js.'})); return; }
+
+  // viewer
+  const img = el('img', {alt:''});
+  const cap = el('div', {class:'lightbox-cap'});
+  const dl  = el('a', {class:'btn', href:'#', download:'', text:'Download ↓'});
+  const closeBtn = el('button', {class:'btn lightbox-close', type:'button', text:'Close ✕', 'aria-label':'Close photo viewer'});
+  const prev = el('button', {class:'lightbox-nav lightbox-prev', type:'button', text:'←', 'aria-label':'Previous photo'});
+  const next = el('button', {class:'lightbox-nav lightbox-next', type:'button', text:'→', 'aria-label':'Next photo'});
+  const dlg = el('dialog', {class:'lightbox', 'aria-label':'Photo viewer'}, [
+    el('div', {class:'lightbox-inner'}, [img, cap, el('div', {class:'lightbox-bar'}, [dl])]),
+    closeBtn, prev, next
+  ]);
+  document.body.appendChild(dlg);
+  let cur = 0;
+  function show(i){
+    cur = (i + list.length) % list.length;
+    const p = list[cur];
+    img.src = p.src; img.alt = p.alt || '';
+    cap.textContent = [p.caption, p.date].filter(Boolean).join(' · ') + '  (' + (cur+1) + '/' + list.length + ')';
+    dl.href = p.src; dl.setAttribute('download', String(p.src).split('/').pop());
+  }
+  function open(i){ show(i); if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open',''); }
+  function close(){ if (dlg.open) dlg.close(); img.removeAttribute('src'); }
+  closeBtn.addEventListener('click', close);
+  prev.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });   // backdrop tap
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1); });
+  if (list.length < 2) { prev.hidden = true; next.hidden = true; }
+
+  // grid
+  list.forEach((p, i) => {
+    const t = el('img', {src: p.thumb || p.src, alt: p.alt || '', loading:'lazy', decoding:'async'});
+    const b = el('button', {class:'pcard', type:'button', 'aria-label': 'View full size: ' + (p.alt || 'photo ' + (i+1))}, [t, el('span', {class:'pnum', 'aria-hidden':'true', text: String(i+1).padStart(2,'0')})]);
+    b.addEventListener('click', () => open(i));
+    grid.appendChild(b);
+  });
+})();
 
 // ---- Vault video renderer -------------------------------------------
 // Reads window.VAULT_VIDEOS and builds one card per entry. A `youtube`
@@ -136,16 +247,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     const m = s.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
     return m ? m[1] : null;
   }
-  function el(tag, attrs, children){
-    const n = document.createElement(tag);
-    if (attrs) for (const k in attrs) {
-      if (k === 'text') n.textContent = attrs[k];
-      else if (k === 'class') n.className = attrs[k];
-      else n.setAttribute(k, attrs[k]);
-    }
-    (children || []).forEach(c => c && n.appendChild(c));
-    return n;
-  }
+  const el = vEl;
 
   function youtubeBox(entry, id){
     const label = 'Play: ' + (entry.title || 'video');
