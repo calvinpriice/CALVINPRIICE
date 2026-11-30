@@ -23,8 +23,8 @@
       slow every Netlify deploy. Upload those to YouTube as unlisted and
       use option 1.
       An mp4 entry looks like:
-        { title: "Studio clip", mp4: "/assets/vault/studio-clip.mp4",
-          poster: "/assets/vault/studio-clip.jpg", tag: "Clip" }
+        { title: "Clip title", mp4: "/assets/vault/your-clip.mp4",
+          poster: "/assets/vault/your-clip.jpg", tag: "Clip" }
       Only add it once BOTH files are actually in /assets/vault/.
 
    Other fields (all optional): `date` (shown as given), `tag` (small
