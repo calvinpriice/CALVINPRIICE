@@ -410,7 +410,6 @@
       <a href="#about">About</a>
       <a href="/blog.html">Blog</a>
       <a href="/vlog.html">Vlog</a>
-      <a href="/vault.html">Vault</a>
       <a href="/epk.html">Press Kit</a>
     </div>
     <div class="foot-col"><h4>Studio</h4>
@@ -428,6 +427,21 @@
 document.getElementById('yr').textContent=new Date().getFullYear();
 // smooth scroll for in-page anchors
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+// Easter egg: the Vault (/vault.html) has no visible link anywhere.
+// Desktop: type the word "vault" anywhere on this page (not in a form field).
+// Touch: tap the big "Calvin Priice" footer wordmark five times within 2s.
+(function(){
+  const go=()=>{location.href='/vault.html';};
+  let typed='';
+  document.addEventListener('keydown',e=>{
+    const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    if(e.key.length!==1)return;
+    typed=(typed+e.key.toLowerCase()).slice(-5);
+    if(typed==='vault')go();
+  });
+  const w=document.querySelector('.foot-word');
+  if(w){let taps=0,timer=null;w.addEventListener('click',()=>{taps++;clearTimeout(timer);if(taps>=5){taps=0;go();return;}timer=setTimeout(()=>{taps=0;},2000);});}
+})();
 // YouTube facades — load on click
 document.querySelectorAll('.vid[data-yt]').forEach(item=>{
   item.addEventListener('click',()=>{
