@@ -61,6 +61,7 @@
 <nav class="nav"><div class="wrap">
   <a href="/" class="brand">calvin priice<sup>®</sup></a>
   <ul class="navlinks">
+    <li><a href="#top" class="active">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="/blog.html">Blog</a></li>
     <li><a href="/vlog.html">Vlog</a></li>
@@ -254,7 +255,6 @@
   </div>
   <div class="about-grid">
     <div class="about-left">
-      <p class="about-q">Clutch by nature, <em>classic by design.</em></p>
       <p class="about-body">New York native with Dominican and Puerto Rican roots, Calvin Priice (often searched as Calvin Price) is a multi-genre recording artist whose music lives at the intersection of faith, love, and real life. His sound doesn't fit in one box, and that's exactly the point.</p>
       <p class="about-body">His music reflects personal growth, spiritual depth, and the kind of honesty that makes people feel less alone.</p>
       <div class="about-specs">
@@ -354,7 +354,7 @@
 // year
 document.getElementById('yr').textContent=new Date().getFullYear();
 // smooth scroll for in-page anchors
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h==='#top'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}const t=document.querySelector(h);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
 // Panel scroll (same feel as phantompasting.com): one section per screen,
 // scrolling stops at every section, and a dot rail on the right tracks the
 // active section. The CSS lives under html.snap in site.css.
