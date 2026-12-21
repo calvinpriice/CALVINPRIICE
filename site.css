@@ -56,6 +56,9 @@ img{display:block;max-width:100%;}
 .navlinks a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--accent);transition:width .2s;}
 .navlinks a:hover,.navlinks a.active{color:var(--accent);}
 .navlinks a:hover::after,.navlinks a.active::after{width:100%;}
+.navlinks a.cta{background:var(--ink);color:var(--paper);padding:8px 16px;letter-spacing:0.12em;}
+.navlinks a.cta:hover{background:var(--accent);color:var(--accent-ink);}
+.navlinks a.cta::after{display:none;}
 
 /* section scaffolding */
 .sec{border-bottom:1px solid var(--line);}
