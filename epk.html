@@ -45,6 +45,7 @@
 <nav class="nav"><div class="wrap">
   <a href="/" class="brand">calvin priice<sup>®</sup></a>
   <ul class="navlinks">
+    <li><a href="/">Home</a></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/blog.html">Blog</a></li>
     <li><a href="/vlog.html">Vlog</a></li>
@@ -70,13 +71,12 @@
     <div class="sec-head"><div><span class="eyebrow">// Biography</span><h2>The Story</h2></div><span class="idx">Doc 01</span></div>
     <div class="about-grid">
       <div class="about-left">
-        <p class="about-q">"Clutch by nature, <em>classic by design.</em>"</p>
         <p class="about-body">Calvin Priice (often searched as Calvin Price) is a multi-genre recording artist from The Bronx, New York, whose music lives at the intersection of faith, love, and real life. A New York native with Dominican and Puerto Rican roots, he writes and records in both English and Spanish — moving between genres and languages the way he actually talks.</p>
         <p class="about-body">His sound doesn't fit in one box, and that's exactly the point. Across a growing catalog of singles, his music reflects personal growth, spiritual depth, and the kind of honesty that makes people feel less alone. Independent and self-driven, Calvin builds his world on his own terms — from the studio to the streets.</p>
       </div>
       <div class="about-right">
         <div class="about-photo" style="margin:0;">
-          <img src="images/hero2.webp" alt="Calvin Priice" width="1079" height="1319" loading="lazy">
+          <div class="about-photo-img"><img src="images/hero2.webp" alt="Calvin Priice" width="1079" height="1319" loading="lazy"></div>
           <div class="cap"><span>press.jpg</span><span>Fig. 01</span></div>
         </div>
       </div>
@@ -133,7 +133,10 @@
   <!-- PRESS PHOTOS -->
   <section class="sec">
     <div class="sec-head"><div><span class="eyebrow">// Press Photos</span><h2>Gallery</h2></div><span class="idx">Doc 04 — Assets</span></div>
-    <div class="gallery" style="margin-top:8px;">
+    <div class="gal-wrap" style="margin-top:8px;">
+      <button class="gal-arrow gal-prev" type="button" aria-label="Previous photos" data-dir="-1">&larr;</button>
+      <button class="gal-arrow gal-next" type="button" aria-label="Next photos" data-dir="1">&rarr;</button>
+    <div class="gallery gal-scroll" id="press-gallery" aria-label="Press photos, scroll sideways">
       <a href="images/press-1.webp" target="_blank" rel="noopener"><img src="images/press-1.webp" alt="Calvin Priice press photo" width="1500" height="2000" loading="lazy"></a>
       <a href="images/hero2.webp" target="_blank" rel="noopener"><img src="images/hero2.webp" alt="Calvin Priice press photo" width="1079" height="1319" loading="lazy"></a>
       <a href="images/blog-studio-4.webp" target="_blank" rel="noopener"><img src="images/blog-studio-4.webp" alt="Calvin Priice in the studio" width="1200" height="1200" loading="lazy"></a>
@@ -142,7 +145,8 @@
       <a href="images/blog-studio-8.webp" target="_blank" rel="noopener"><img src="images/blog-studio-8.webp" alt="Calvin Priice in the studio working on his new album" width="1600" height="1200" loading="lazy"></a>
       <a href="images/blog-studio-12.webp" target="_blank" rel="noopener"><img src="images/blog-studio-12.webp" alt="Calvin Priice in the studio, headphones on, working on his new album" width="1600" height="1200" loading="lazy"></a>
     </div>
-    <p class="note">Tap any photo to open full size. Higher-resolution press images available on request.</p>
+    </div>
+    <p class="note">Scroll sideways or use the arrows. Tap any photo to open full size. Higher-resolution press images available on request.</p>
   </section>
 
   <!-- CONTACT -->
@@ -150,7 +154,6 @@
     <div class="sec-head"><div><span class="eyebrow">// Contact</span><h2>Get In Touch</h2></div><span class="idx">Doc 05</span></div>
     <div style="max-width:640px;margin-top:8px;">
       <div class="contact-row"><span class="contact-k">Booking</span><span class="contact-v"><a href="mailto:booking@calvinpriice.com">booking@calvinpriice.com</a></span></div>
-      <div class="contact-row"><span class="contact-k">Music</span><span class="contact-v"><a href="mailto:music@calvinpriice.com">music@calvinpriice.com</a></span></div>
       <div class="contact-row"><span class="contact-k">General</span><span class="contact-v"><a href="mailto:info@calvinpriice.com">info@calvinpriice.com</a></span></div>
     </div>
     <div class="cat-foot" style="gap:24px;">
@@ -179,9 +182,7 @@
       <a href="https://discord.gg/B9e5qGrnZW" target="_blank" rel="noopener">Discord</a>
     </div>
     <div class="foot-col"><h4>Site</h4>
-      <a href="/">Home</a>
-      <a href="/#catalog">Music</a>
-      <a href="/blog.html">Blog</a>
+      <a href="/">Home</a><a href="/#catalog">Music</a><a href="/blog.html">Blog</a><a href="/vlog.html">Vlog</a><a href="/epk.html">Press Kit</a>
     </div>
     <div class="foot-col"><h4>Studio</h4>
       <p>Calvin Priice<br>The Bronx, New York<br>booking@calvinpriice.com</p>
@@ -193,6 +194,16 @@
   </div>
 </div></footer>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// Gallery: arrows scroll the strip one screen at a time; they grey out at either end.
+(function(){
+  const g=document.getElementById('press-gallery'); if(!g)return;
+  const btns=[...document.querySelectorAll('.gal-arrow')];
+  const sync=()=>{const max=g.scrollWidth-g.clientWidth-1; btns.forEach(b=>{b.disabled=b.dataset.dir==='-1'?g.scrollLeft<=0:g.scrollLeft>=max;});};
+  btns.forEach(b=>b.addEventListener('click',()=>{g.scrollBy({left:Number(b.dataset.dir)*g.clientWidth*0.85,behavior:'smooth'});}));
+  g.addEventListener('scroll',sync,{passive:true}); addEventListener('resize',sync); sync();
+})();
+</script>
 </body>
 </html>
