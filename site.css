@@ -486,3 +486,35 @@ img{display:block;max-width:100%;}
 .lightbox-nav:hover{background:var(--paper);color:var(--ink);}
 .lightbox-prev{left:12px;}.lightbox-next{right:12px;}
 @media(max-width:600px){.lightbox-inner{padding:52px 8px 8px;}.lightbox img{max-height:calc(100vh - 170px);}}
+
+/* ============================================================
+   Homepage — panel scroll (ported from phantompasting.com)
+   The homepage snaps one section per screen: each section is at
+   least one viewport tall, scrolling stops at every section, a dot
+   rail on the right tracks the active section, and the hero shows
+   a pulsing "Scroll" hint. Everything hangs off html.snap, which the
+   homepage script adds, so no-JS visitors and inner pages are unchanged.
+   ============================================================ */
+html.snap{scroll-snap-type:y mandatory;scroll-padding-top:var(--nav-h,60px);}
+.snap .announce,.snap .topbar{scroll-snap-align:start;}
+.snap .hero,.snap .sec{scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100vh - var(--nav-h,60px));min-height:calc(100svh - var(--nav-h,60px));}
+.snap .foot{scroll-snap-align:end;}
+/* let the hero's two columns fill the taller panel (image keeps object-fit: cover) */
+.snap .hero{display:flex;flex-direction:column;}
+.snap .hero>.wrap{flex:1;display:flex;flex-direction:column;width:100%;}
+.snap .hero-grid{flex:1;}
+/* dot rail */
+.snap-rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;pointer-events:none;}
+.snap-rail button{pointer-events:auto;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.snap-rail button span{display:block;width:4px;height:4px;border-radius:3px;background:rgba(16,16,16,0.22);transition:all .35s cubic-bezier(.16,1,.3,1);}
+.snap-rail button:hover span{background:rgba(16,16,16,0.5);}
+.snap-rail button.is-active span{width:6px;height:20px;background:var(--accent);box-shadow:0 0 8px rgba(255,74,23,0.55);}
+/* scroll hint (hero, bottom right) */
+.scroll-hint{position:absolute;right:28px;bottom:30px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.35em;text-transform:uppercase;color:var(--muted);animation:hintIn .65s .8s cubic-bezier(.16,1,.3,1) both;}
+.scroll-hint:hover{color:var(--ink);}
+.scroll-hint-track{display:block;width:1px;height:32px;position:relative;overflow:hidden;border-radius:1px;background:rgba(16,16,16,0.1);}
+.scroll-hint-pulse{position:absolute;left:0;right:0;height:16px;border-radius:1px;background:var(--accent);animation:scrollPulse 2s cubic-bezier(.45,0,.55,1) infinite;}
+@keyframes scrollPulse{0%{transform:translateY(-100%);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(300%);opacity:0}}
+@keyframes hintIn{0%{transform:translateY(24px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@media(max-width:900px){.snap-rail,.scroll-hint{display:none;}}
+@media(prefers-reduced-motion:reduce){html.snap{scroll-snap-type:none;}.snap .hero,.snap .sec{scroll-snap-stop:normal;}.scroll-hint-pulse{animation:none;top:8px;}}

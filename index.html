@@ -103,6 +103,7 @@
       <a href="https://discord.gg/B9e5qGrnZW" target="_blank" rel="noopener" class="btn" aria-label="Join the Calvin Priice Discord (opens in a new tab)">Join the Discord</a>
       <a href="#book" class="btn">Book a Show</a>
     </div>
+    <a href="#catalog" class="scroll-hint" aria-label="Scroll down to the music"><span>Scroll</span><span class="scroll-hint-track" aria-hidden="true"><span class="scroll-hint-pulse"></span></span></a>
   </div>
   <div class="hero-right">
     <span class="tick tr"></span><span class="tick br"></span>
@@ -427,6 +428,38 @@
 document.getElementById('yr').textContent=new Date().getFullYear();
 // smooth scroll for in-page anchors
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+// Panel scroll (same feel as phantompasting.com): one section per screen,
+// scrolling stops at every section, and a dot rail on the right tracks the
+// active section. The CSS lives under html.snap in site.css.
+(function(){
+  const nav=document.querySelector('.nav');
+  const secs=[...document.querySelectorAll('section.hero,section.sec')];
+  if(!nav||secs.length<2)return;
+  const root=document.documentElement;
+  const setNav=()=>root.style.setProperty('--nav-h',nav.offsetHeight+'px');
+  setNav();addEventListener('resize',setNav);
+  root.classList.add('snap');
+  const rail=document.createElement('nav');
+  rail.className='snap-rail';rail.setAttribute('aria-label','Page sections');
+  const btns=secs.map((s,i)=>{
+    const names={top:'Top',catalog:'Music',about:'About',video:'Video',live:'Live',faq:'FAQ',book:'Book'};
+    const label=names[s.id]||((s.querySelector('h2')||{}).textContent||'Section '+(i+1)).trim();
+    const b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label','Go to '+label);
+    b.innerHTML='<span aria-hidden="true"></span>';
+    b.addEventListener('click',()=>s.scrollIntoView({behavior:'smooth'}));
+    rail.appendChild(b);return b;
+  });
+  document.body.appendChild(rail);
+  let cur=-1,queued=false;
+  const update=()=>{
+    queued=false;
+    const y=scrollY+nav.offsetHeight+innerHeight*0.35;
+    let i=0;for(let k=0;k<secs.length;k++){if(secs[k].offsetTop<=y)i=k;}
+    if(i!==cur){cur=i;btns.forEach((b,k)=>b.classList.toggle('is-active',k===i));}
+  };
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});
+  update();
+})();
 // Easter egg: the Vault (/vault.html) has no visible link anywhere.
 // Desktop: type the word "vault" anywhere on this page (not in a form field).
 // Touch: tap the big "Calvin Priice" footer wordmark five times within 2s.
