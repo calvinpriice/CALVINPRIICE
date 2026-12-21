@@ -56,9 +56,6 @@ img{display:block;max-width:100%;}
 .navlinks a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--accent);transition:width .2s;}
 .navlinks a:hover,.navlinks a.active{color:var(--accent);}
 .navlinks a:hover::after,.navlinks a.active::after{width:100%;}
-.navlinks .book{background:var(--ink);color:var(--paper);padding:8px 16px;letter-spacing:0.12em;}
-.navlinks .book:hover{background:var(--accent);color:var(--accent-ink);}
-.navlinks .book::after{display:none;}
 
 /* section scaffolding */
 .sec{border-bottom:1px solid var(--line);}
@@ -169,28 +166,12 @@ img{display:block;max-width:100%;}
 .faq-a a{color:var(--ink);border-bottom:1px solid var(--line);}
 .faq-a a:hover{color:var(--accent);border-color:var(--accent);}
 
-/* connect + book */
-.duo{display:grid;grid-template-columns:0.9fr 1.1fr;}
-.connect{padding:38px 34px 38px 0;}
-.connect h3,.book h3{font-family:var(--exp);font-weight:800;font-size:clamp(1.8rem,4vw,2.8rem);line-height:0.94;text-transform:uppercase;letter-spacing:-0.01em;margin-bottom:14px;}
-.connect p{font-size:14px;color:var(--muted);line-height:1.7;max-width:34ch;margin-bottom:26px;}
-.field{margin-bottom:16px;}
-.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
-.field input,.field textarea{width:100%;background:var(--surface);border:1px solid var(--line);padding:13px 14px;font-family:var(--sans);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s;}
-.field input:focus,.field textarea:focus{border-color:var(--accent);}
-.field textarea{resize:vertical;min-height:92px;}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.submit{width:100%;font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:15px;cursor:pointer;transition:all .16s;margin-top:6px;}
-.submit:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
-.book{border-left:1px solid var(--line);padding:38px 0 38px 34px;}
-.book>p{font-size:14px;color:var(--muted);line-height:1.7;max-width:40ch;margin-bottom:22px;}
+/* contact rows (EPK) */
 .contact-row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline;}
 .contact-row:first-of-type{border-top:1px solid var(--line);}
 .contact-k{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);}
 .contact-v{font-family:var(--sans);font-size:14px;font-weight:500;}
 .contact-v a:hover{color:var(--accent);}
-.book-form{margin-top:24px;}
-.fsuccess{display:none;font-family:var(--mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);margin-top:14px;}
 
 /* footer */
 .foot{background:var(--ink);color:var(--paper);}
@@ -373,12 +354,11 @@ img{display:block;max-width:100%;}
 
 /* responsive */
 @media(max-width:900px){
-  .hero-grid,.cat-top,.about-grid,.duo,.song2-grid,.postcard{grid-template-columns:1fr;}
+  .hero-grid,.cat-top,.about-grid,.song2-grid,.postcard{grid-template-columns:1fr;}
   .hero-left{border-right:none;border-bottom:1px solid var(--line);min-height:auto;}
   .hero-right{min-height:420px;}
-  .streams,.about-right,.book{border-left:none;border-top:1px solid var(--line);}
-  .book{padding-left:0;}
-  .about-left,.connect,.cat-intro{padding-right:0;}
+  .streams,.about-right{border-left:none;border-top:1px solid var(--line);}
+  .about-left,.cat-intro{padding-right:0;}
   .about-photo,.spec-row{margin-left:0;padding-left:0;}
   .about-right{padding:20px 0 0;}
   .about-photo-img{min-height:0;aspect-ratio:4/5;}
@@ -397,7 +377,6 @@ img{display:block;max-width:100%;}
   .rel:nth-child(2n){border-right:none;}
   .vid-grid{grid-template-columns:1fr;}
   .vid:nth-child(n){border-right:none;}
-  .frow{grid-template-columns:1fr;}
   .foot-cols,.facts{grid-template-columns:1fr;}
   .navlinks{gap:14px;}
   .navlinks a{font-size:10px;letter-spacing:0.06em;}
